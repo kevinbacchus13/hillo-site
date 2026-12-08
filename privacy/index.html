@@ -49,8 +49,8 @@
   .summary ul { margin: 0; }
   h2 { margin: 2.75rem 0 0.6rem; font-weight: 600; font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.25; }
   h3 { margin: 1.75rem 0 0.4rem; font-weight: 600; font-size: 1.1rem; }
-  p, ul { margin: 0 0 1rem; color: var(--ink-2); }
-  ul { padding-left: 1.2rem; }
+  p, ul, ol { margin: 0 0 1rem; color: var(--ink-2); }
+  ul, ol { padding-left: 1.2rem; }
   li { margin-bottom: 0.4rem; }
   strong { color: var(--ink); font-weight: 600; }
 
@@ -70,7 +70,7 @@
 
 <main class="wrap">
   <h1>Privacy policy</h1>
-  <p class="meta">Effective 7 November 2026</p>
+  <p class="meta">Effective 8 December 2026</p>
 
   <section class="summary" aria-labelledby="summary-title">
     <h2 id="summary-title">The short version</h2>
@@ -78,7 +78,8 @@
       <li>We only collect what we need to answer messages, take bookings and reply to you.</li>
       <li>We don't sell your information, and we don't use it for advertising.</li>
       <li>This website uses no cookies, analytics or tracking.</li>
-      <li>You can ask us what we hold about you, and ask us to correct or delete it, at <a href="mailto:hello@hillo.co.za">hello@hillo.co.za</a>.</li>
+      <li>WhatsApp messages handled by Hillo Receptionist are processed outside South Africa, mainly in the United States and Europe.</li>
+      <li>You can ask us what we hold about you, and ask us to correct or delete it, at <a href="mailto:hello@hillo.co.za">hello@hillo.co.za</a>. <a href="#data-deletion">Here's how deletion works.</a></li>
     </ul>
   </section>
 
@@ -122,15 +123,34 @@
     <li><strong>Google Calendar</strong> holds the business's bookings.</li>
     <li><strong>Automation and hosting providers</strong> run the assistant and store the conversation for up to 90 days.</li>
   </ul>
-  <p>Some of these providers process information outside South Africa, including in the United States and Europe. We only use providers that protect personal information to a standard comparable to POPIA.</p>
+  <h3 id="outside-sa">Your messages are processed outside South Africa</h3>
+  <p>When you message a business that uses Hillo Receptionist, your messages and the details in them are sent to and processed on servers outside South Africa:</p>
+  <ul>
+    <li><strong>WhatsApp (Meta)</strong> carries the messages through its own data centres, which are mainly in the United States and Europe.</li>
+    <li><strong>Our AI provider (Anthropic)</strong> processes the text of each message in the United States to write the reply.</li>
+    <li><strong>Our hosting provider (Cloudflare)</strong> runs the assistant and stores the conversation record on its global network, which may include servers in the United States and Europe.</li>
+    <li><strong>Google</strong> stores calendar bookings in its own data centres, which may be outside South Africa.</li>
+  </ul>
+  <p>Section 72 of POPIA allows this because each provider is bound by data protection terms that give protection substantially similar to POPIA, and because the transfer is needed to answer your message and make the booking you ask for. None of these providers may use your messages for their own advertising.</p>
   <h3>How long we keep it</h3>
   <p>We keep a record of each WhatsApp conversation for 90 days, so we can check the assistant's answers and help if something goes wrong. After that it's deleted automatically. Bookings stay in the business's own calendar, under that business's control. When a business stops using Hillo Receptionist, we delete its customers' conversation history.</p>
 
   <h2>Keeping it safe</h2>
   <p>We limit access to people who need it to run the service, use providers with strong security, and never put access keys or personal information in public code.</p>
 
-  <h2 id="data-deletion">Your rights</h2>
+  <h2>Your rights</h2>
   <p>Under POPIA you can ask what personal information we hold about you, ask us to correct or delete it, and object to how we use it. Email <a href="mailto:hello@hillo.co.za">hello@hillo.co.za</a>. If you contacted a business through Hillo Receptionist, you can also ask that business directly.</p>
+
+  <h2 id="data-deletion">How to have your data deleted</h2>
+  <p>You don't have to wait for the 90 days to run out. To have your Hillo Receptionist conversations deleted sooner:</p>
+  <ol>
+    <li><strong>Ask us.</strong> Email <a href="mailto:hello@hillo.co.za?subject=Delete%20my%20data">hello@hillo.co.za</a> with the subject "Delete my data". Tell us the WhatsApp number you used and, if you know it, the business you messaged. You can also ask the business, and it will pass your request on to us.</li>
+    <li><strong>We check it's you.</strong> So nobody can delete someone else's information, we'll confirm the request with you, usually by sending a short WhatsApp message to that number.</li>
+    <li><strong>We delete it.</strong> Within 30 days of confirming, and usually much sooner, we delete your conversation history and the details linked to your number from our systems. Backup copies held by our hosting provider expire within the same 30 days.</li>
+    <li><strong>We confirm.</strong> We'll let you know once it's done, and tell the business so it can remove any booking from its own calendar if you want that too.</li>
+  </ol>
+  <p>A few things we can't delete for you: bookings in the business's own calendar (the business controls those), the copy of the chat in your own WhatsApp app, and anything the law requires us to keep. If you message the business again later, a new conversation record starts.</p>
+  <p>Businesses that use Hillo Receptionist can ask us to delete any customer's information at any time under our <a href="/terms/#operator-agreement">operator agreement</a>.</p>
   <p>If you're unhappy with how we've handled your information, you can complain to the <a href="https://inforegulator.org.za/" rel="noopener">Information Regulator</a>.</p>
 
   <h2>Children</h2>
