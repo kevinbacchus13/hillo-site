@@ -5,6 +5,8 @@ Source of truth for hillo.co.za. Cloudflare Pages deploys every push to `main` a
 ## Layout
 - `index.html`, `img/` — the Hillo studio site
 - `receptionist/index.html`, `receptionist/og.png` — Hillo Receptionist product page (hillo.co.za/receptionist) and its WhatsApp share image
+- `work/` — concept case studies (hillo.co.za/work and /work/<case>/). Generated: edit `tools/work/cases.py` (content) or `tools/work/build.py` (markup), then `python3 tools/work/build.py`; it also refreshes the case cards and the hero reel on the home page (between `<!-- work:... -->` markers). Styles in `work/work.css`. Share images: `node tools/work/og.js <local server>`. Check: `node tools/work/shoot.js <local server> <out dir> [paths]`.
+- Demo links on the case pages point at each demo's preview (`round2.*.pages.dev`) until the demos have production URLs; change them in `cases.py`.
 
 ## Workflow
 - Edit here, show Kev a preview, and only commit + push to `main` once he approves. Nothing is uploaded by hand.
