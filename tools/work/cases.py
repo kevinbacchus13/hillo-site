@@ -6,7 +6,7 @@ Chats are shortened from each demo site's own conversations; keep them in step i
 
 CASES = [
   {
-    "slug": "fernlow", "name": "Fernlow House", "kind": "Guesthouse", "town": "Wilderness",
+    "slug": "fernlow", "hero": "phones", "hero_imgs": ['m', 'p-suites', 'p-book'], "order": ['problem', 'story', 'chat', 'ident', 'site'], "ident": "full", "flip": False, "name": "Fernlow House", "kind": "Guesthouse", "town": "Wilderness",
     "fictional": "a fictional guesthouse",
     "url": "https://round2.fernlow-house.pages.dev/", "host": "fernlow-house.pages.dev",
     "bg": "#F1EBE0", "dark": False, "acc": "#A8793A", "av": "#1F3328", "avt": "#F1EBE0", "ink": "#1F3328",
@@ -48,7 +48,7 @@ CASES = [
     "dev": None,
   },
   {
-    "slug": "milkwood", "name": "Milkwood Dental", "kind": "Dentist", "town": "Mossel Bay",
+    "slug": "milkwood", "hero": "photo", "hero_imgs": ['night'], "order": ['problem', 'story', 'site', 'ident'], "ident": "compact", "flip": False, "name": "Milkwood Dental", "kind": "Dentist", "town": "Mossel Bay",
     "fictional": "a fictional dental practice",
     "url": "https://round2.milkwood-dental.pages.dev/", "host": "milkwood-dental.pages.dev",
     "bg": "#E7EFF2", "dark": False, "acc": "#F2A93B", "av": "#0E2A36", "avt": "#fff", "ink": "#0E2A36",
@@ -88,7 +88,7 @@ CASES = [
     "dev": None,
   },
   {
-    "slug": "outeniqua", "name": "Outeniqua Plumbing", "kind": "Plumber", "town": "George",
+    "slug": "outeniqua", "hero": "browser", "hero_imgs": [], "order": ['problem', 'story', 'chat', 'ident', 'site'], "ident": "full", "flip": True, "name": "Outeniqua Plumbing", "kind": "Plumber", "town": "George",
     "fictional": "a fictional plumbing business",
     "url": "https://round2.outeniqua-plumbing.pages.dev/", "host": "outeniqua-plumbing.pages.dev",
     "bg": "#F6EFC9", "dark": False, "acc": "#C4291C", "av": "#23211C", "avt": "#F6EFC9", "ink": "#23211C",
@@ -127,7 +127,7 @@ CASES = [
     "dev": None,
   },
   {
-    "slug": "maren", "name": "Maren Skin Clinic", "kind": "Skin clinic", "town": "George",
+    "slug": "maren", "hero": "photo", "hero_imgs": ['room'], "order": ['problem', 'story', 'ident', 'site'], "ident": "compact", "flip": False, "name": "Maren Skin Clinic", "kind": "Skin clinic", "town": "George",
     "fictional": "a fictional practice",
     "url": "https://round2.maren-skin-clinic.pages.dev/", "host": "maren-skin-clinic.pages.dev",
     "bg": "#E8DFD4", "dark": False, "acc": "#B4694F", "av": "#2A1C24", "avt": "#F5F0EA", "ink": "#2A1C24",
@@ -164,7 +164,7 @@ CASES = [
     "dev": None,
   },
   {
-    "slug": "slack-water", "name": "Slack Water", "kind": "Hair salon", "town": "Knysna",
+    "slug": "slack-water", "hero": "duo", "hero_imgs": [], "order": ['problem', 'story', 'ident', 'site'], "ident": "full", "flip": False, "name": "Slack Water", "kind": "Hair salon", "town": "Knysna",
     "fictional": "a fictional hair salon",
     "url": "https://round2.slack-water-67r.pages.dev/", "host": "slack-water.pages.dev",
     "bg": "#0D2C33", "dark": True, "acc": "#3DB3A0", "av": "#0D2C33", "avt": "#3DB3A0", "ink": "#2A1A12",
@@ -202,7 +202,7 @@ CASES = [
     "dev": "Waiting lists and skin-test checks are still being built into Hillo Receptionist. This story shows the design, not a live feature yet.",
   },
   {
-    "slug": "kob-and-coal", "name": "Kob &amp; Coal", "kind": "Restaurant", "town": "Plettenberg Bay",
+    "slug": "kob-and-coal", "hero": "phones", "hero_imgs": ['m', 'p-menu', 'p-book'], "order": ['problem', 'story', 'chat', 'ident', 'site'], "ident": "compact", "flip": True, "name": "Kob &amp; Coal", "kind": "Restaurant", "town": "Plettenberg Bay",
     "fictional": "a fictional restaurant",
     "url": None, "host": "kob-and-coal.pages.dev",
     "bg": "#1F3A9E", "dark": True, "acc": "#1F3A9E", "av": "#1F3A9E", "avt": "#FBFAF6", "ink": "#1D1B18",
@@ -242,7 +242,7 @@ CASES = [
     "dev": "Holding tables, morning check-ins and group deposits are still being built into Hillo Receptionist. This story shows the design, not a live feature yet.",
   },
   {
-    "slug": "kiara", "name": "Kiara Lombard Physio", "kind": "Physio", "town": "George",
+    "slug": "kiara", "hero": "browser", "hero_imgs": [], "order": ['problem', 'story', 'chat', 'ident', 'site'], "ident": "full", "flip": False, "name": "Kiara Lombard Physio", "kind": "Physio", "town": "George",
     "fictional": "a fictional practice",
     "url": "https://kiara-lombard-physio.pages.dev/", "host": "kiara-lombard-physio.pages.dev",
     "bg": "#17322A", "dark": True, "acc": "#E4572E", "av": "#17322A", "avt": "#F4F1EA", "ink": "#17322A",

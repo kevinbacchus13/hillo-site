@@ -169,91 +169,102 @@ def phone_img(slug, alt="", eager=False, w=780, h=1688, sizes="300px"):
 
 
 def case_card(c, h="h3", eager=False):
-    return f"""<a class="case" href="/work/{c['slug']}/" style="--c-bg:{c['bg']}">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/{c['slug']}/d.webp?v={ver(f"/work/img/{c['slug']}/d.webp")}" width="1600" height="1000" alt=""{'' if eager else ' loading="lazy"'} decoding="async"></span>{phone_img(c['slug'], eager=eager)}</div>
+    s, mode = c["slug"], c.get("hero", "duo")
+    lz = "" if eager else ' loading="lazy"'
+    def im(k, w, hh):
+        return f'<img src="/work/img/{s}/{k}.webp?v={ver(f"/work/img/{s}/{k}.webp")}" width="{w}" height="{hh}" alt=""{lz} decoding="async">'
+    desk = f'<span class="desk">{im("d", 1600, 1000)}</span>'
+    if mode == "phones":
+        inner = "".join(f'<div class="phone">{im(k, 780, 1688)}</div>' for k in c["hero_imgs"])
+    elif mode == "photo":
+        k = c["hero_imgs"][0]
+        inner = f'<span class="pic">{im(k, *SIZES[k])}</span>' + phone_img(s, eager=eager)
+    elif mode == "browser":
+        inner = desk
+    else:
+        inner = desk + phone_img(s, eager=eager)
+    return f"""<a class="case k-{mode}" href="/work/{s}/" style="--c-bg:{c['bg']}">
+  <div class="stage"><span class="tag">Concept</span>{inner}</div>
   <div class="meta"><span class="label">{c['kind']} · {c['town']}</span><{h}><span>{c['name']}</span><span class="arrow" aria-hidden="true">→</span></{h}><p class="hook">{c['hook']}</p></div>
 </a>"""
 
 
-def case_page(i, c):
-    nxt = CASES[(i + 1) % len(CASES)]
-    path = f"/work/{c['slug']}/"
-    title = f"{c['name'].replace('&amp;', '&amp;')} · {c['title']} · Hillo concept"
-    desc = f"Concept case study: {plain(c['sub'])}"
-    faces = "".join(
-        f'@font-face{{font-family:"{fam}";src:url("/work/fonts/{f}") format("woff2");font-weight:{wt};font-style:{st};font-display:swap}}'
-        for f, fam, wt, st in c["fonts"])
-    extra = f"<style>{faces}</style>\n"
-    hint = "#B4C9CA" if c["dark"] else ""
-    body_style = f'--c-bg:{c["bg"]};--c-ink:{c["ink"]}' + (f';--c-hint:{hint}' if hint else ";--c-hint:var(--muted)")
-    if c["dark"]:
-        body_style += ";--c-hint:rgba(255,255,255,.72)"
-    live = (f'<a class="btn" href="{c["url"]}" target="_blank" rel="noopener">Open the concept site <span aria-hidden="true">↗</span></a>'
-            if c["url"] else '<span class="btn ghost" aria-disabled="true">Concept site going live soon</span>')
-    sw = "".join(f'<li><b style="background:{hx}"></b><span>{n}</span><small>{hx}</small></li>' for n, hx in c["swatches"])
-    tp = "".join(f'<div><span class="aa" style="font-family:\'{fam}\'" aria-hidden="true">Aa</span><b>{label}</b><span>{why}</span></div>' for fam, label, why in c["type"])
-    did = "".join(f"<li><b>{t}</b><span>{x}</span></li>" for t, x in c["did"])
-    after = f'<p class="frame">{c["after_chat"]}</p>' if c.get("after_chat") else ""
-    dev = f'<p class="dev"><b>In development.</b> {c["dev"]}</p>' if c["dev"] else ""
-    pages = "".join(f"<li>{p}</li>" for p in c["pages"])
-    num_small = f'<small>{c["num_small"]}</small>' if c["num_small"] else ""
-    scroll_v = ver(f"/work/img/{c['slug']}/scroll.webp")
-    d_v = ver(f"/work/img/{c['slug']}/d.webp")
-    open_link = (f'<p><a class="pill" href="{c["url"]}" target="_blank" rel="noopener">Open it on your phone <span aria-hidden="true">↗</span></a></p>' if c["url"] else "")
-    return head(title, desc, path, f"/work/img/{c['slug']}/og.jpg", extra).replace("<body>", f'<body style="{body_style}">') + f"""
-<main id="main">
-  <div class="wrap">
-    <div class="grid c-head">
-      <a class="pill back" href="/work/">← All work</a>
-      <p class="meta"><span class="tag">Concept</span><span class="label">{c['name']} · {c['kind']} · {c['town']}</span></p>
-      <h1>{bi(c['h1'])}</h1>
-      <p class="sub">{c['sub']}</p>
-      <div class="ctas">{live}</div>
-    </div>
-    <div class="c-hero">
-      <figure class="desk"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{c['host']}</span></div><img src="/work/img/{c['slug']}/d.webp?v={d_v}" width="1600" height="1000" alt="The {plain(c['name'])} concept site on a laptop: the home page" fetchpriority="high" decoding="async"></figure>
-      <div class="mob">{phone_img(c['slug'], alt=f"The {plain(c['name'])} home page on a phone", eager=True)}</div>
-    </div>
-    <dl class="facts">
-      <div><dt>Business</dt><dd>{c['name']}, {c['fictional']}</dd></div>
-      <div><dt>Where</dt><dd>{c['town']}, Garden Route</dd></div>
-      <div><dt>Built for</dt><dd>{c['for']}</dd></div>
-      <div><dt>Booking</dt><dd>Hillo Receptionist on WhatsApp, as {c['assistant']}</dd></div>
-    </dl>
-    <section class="sec grid problem" aria-labelledby="pr-h">
+def img(slug, name, w, h, alt="", eager=False):
+    lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return f'<img src="/work/img/{slug}/{name}.webp?v={ver(f"/work/img/{slug}/{name}.webp")}" width="{w}" height="{h}" alt="{alt}"{lazy} decoding="async">'
+
+
+SIZES = {"m": (780, 1688), "p-suites": (780, 1688), "p-book": (780, 1688), "p-menu": (780, 1688),
+         "night": (1536, 864), "room": (1536, 1024)}
+
+
+def hero(c):
+    s, n = c["slug"], plain(c["name"])
+    desk = (f'<figure class="desk"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{c["host"]}</span></div>'
+            f'{img(s, "d", 1600, 1000, f"The {n} concept site on a laptop: the home page", eager=True)}</figure>')
+    if c["hero"] == "phones":
+        ph = "".join(f'<div class="phone">{img(s, k, *SIZES[k], alt=f"{n} on a phone: " + ("home page" if k == "m" else k[2:] + " page"), eager=True)}</div>' for k in c["hero_imgs"])
+        return f'<div class="c-hero v-phones">{ph}</div>'
+    if c["hero"] == "photo":
+        k = c["hero_imgs"][0]
+        return (f'<div class="c-hero v-photo"><figure class="shot">{img(s, k, *SIZES[k], alt="A photo from the " + n + " concept site", eager=True)}</figure>'
+                f'<div class="mob">{phone_img(s, alt=f"The {n} home page on a phone", eager=True)}</div></div>')
+    if c["hero"] == "browser":
+        return f'<div class="c-hero v-browser">{desk}</div>'
+    return (f'<div class="c-hero v-duo">{desk}<div class="mob">{phone_img(s, alt=f"The {n} home page on a phone", eager=True)}</div></div>')
+
+
+def sec_problem(c):
+    return f"""<div class="wrap"><section class="sec grid problem" aria-labelledby="pr-h">
       <h2 class="label sp" id="pr-h">The problem</h2>
       <p class="big">{c['problem']}</p>
-    </section>
-  </div>
+    </section></div>"""
 
-  <section class="rx" id="chat" aria-labelledby="rx-h">
+
+def sec_chat(c, chat):
+    flip = " flip" if c.get("flip") else ""
+    return f"""<section class="rx{flip}" id="chat" aria-labelledby="rx-h">
     <div class="wrap grid in">
       <div class="txt">
-        <span class="label sp">Hillo Receptionist at work</span>
+        <span class="label sp">The conversation</span>
         <h2 id="rx-h">{bi(c['rx_h'])}</h2>
         <p class="frame">{c['rx_frame']}</p>
-        <ol class="did">{did}</ol>
-        {after}
-        {dev}
+        {f'<p class="dev"><b>In development.</b> {c["dev"]}</p>' if c["dev"] else ""}
       </div>
       <div class="chatcol">
-        {chat_html(c)}
+        {chat}
         <p class="note">Example conversation. {c['assistant']} is an automated assistant, and says so.</p>
       </div>
     </div>
-  </section>
+  </section>"""
 
-  <div class="wrap">
-    <section class="sec ident" aria-labelledby="id-h">
+
+def sec_ident(c):
+    if c["ident"] == "compact":
+        dots = "".join(f'<li><b style="background:{hx}" title="{n} {hx}"></b><span>{n}</span></li>' for n, hx in c["swatches"])
+        tp = " + ".join(f'<span style="font-family:\'{fam}\'">{label}</span>' for fam, label, _ in c["type"])
+        return f"""<div class="wrap"><section class="sec ident-c" aria-labelledby="id-h">
+      <h2 class="label sp" id="id-h">The identity</h2>
+      <ul class="dots" aria-label="Colours">{dots}</ul>
+      <p class="tp">{tp}</p>
+      <p class="dv">{c['device']}</p>
+    </section></div>"""
+    sw = "".join(f'<li><b style="background:{hx}"></b><span>{n}</span><small>{hx}</small></li>' for n, hx in c["swatches"])
+    tp = "".join(f'<div><span class="aa" style="font-family:\'{fam}\'" aria-hidden="true">Aa</span><b>{label}</b><span>{why}</span></div>' for fam, label, why in c["type"])
+    return f"""<div class="wrap"><section class="sec ident" aria-labelledby="id-h">
       <div class="grid shead"><span class="label sp">The identity</span><h2 id="id-h">Its own look, <span class="bi">from</span> scratch.</h2></div>
       <div class="grid cols">
         <ul class="sw" aria-label="Colours">{sw}</ul>
         <div class="type">{tp}</div>
         <div class="device"><span class="label">The one device</span><p>{c['device']}</p></div>
       </div>
-    </section>
+    </section></div>"""
 
-    <section class="sec grid site" aria-labelledby="site-h">
+
+def sec_site(c):
+    pages = "".join(f"<li>{p}</li>" for p in c["pages"])
+    open_link = (f'<p><a class="pill" href="{c["url"]}" target="_blank" rel="noopener">Open it on your phone <span aria-hidden="true">↗</span></a></p>' if c["url"] else "")
+    return f"""<div class="wrap"><section class="sec grid site" aria-labelledby="site-h">
       <div class="txt">
         <span class="label sp">The site</span>
         <h2 id="site-h">Every page, made <span class="bi">for</span> the phone.</h2>
@@ -262,26 +273,49 @@ def case_page(i, c):
       </div>
       <div class="stage">
         <div class="scroller" tabindex="0" role="region" aria-label="The whole {plain(c['name'])} home page on a phone. Scroll to look through it.">
-          <img src="/work/img/{c['slug']}/scroll.webp?v={scroll_v}" alt="The full {plain(c['name'])} home page, top to bottom" loading="lazy" decoding="async">
+          <img src="/work/img/{c['slug']}/scroll.webp?v={ver(f"/work/img/{c['slug']}/scroll.webp")}" alt="The full {plain(c['name'])} home page, top to bottom" loading="lazy" decoding="async">
         </div>
         <p class="hint">Scroll inside the phone</p>
       </div>
-    </section>
-  </div>
+    </section></div>"""
 
-  <section class="result dark" aria-labelledby="re-h">
-    <div class="wrap grid in">
-      <h2 class="label sp" id="re-h">What it could change</h2>
-      <p class="num">{c['num']}{num_small}</p>
-      <div class="line"><p>{c['result']}</p><small>An example, not a promise.</small></div>
+
+def case_page(i, c):
+    from stories import STORIES
+    nxt = CASES[(i + 1) % len(CASES)]
+    path = f"/work/{c['slug']}/"
+    title = f"{c['name']} · {c['title']} · Hillo concept"
+    desc = f"Concept case study: {plain(c['sub'])}"
+    faces = "".join(
+        f'@font-face{{font-family:"{fam}";src:url("/work/fonts/{f}") format("woff2");font-weight:{wt};font-style:{st};font-display:swap}}'
+        for f, fam, wt, st in c["fonts"])
+    extra = f"<style>{faces}</style>\n"
+    body_style = (f'--c-bg:{c["bg"]};--c-ink:{c["ink"]};--c-acc:{c["acc"]};--c-disp:\'{c["type"][0][0]}\';--c-body:\'{c["type"][1][0]}\''
+                  + (";--c-hint:rgba(255,255,255,.72)" if c["dark"] else ""))
+    live = (f'<a class="btn" href="{c["url"]}" target="_blank" rel="noopener">Open the concept site <span aria-hidden="true">↗</span></a>'
+            if c["url"] else '<span class="btn ghost" aria-disabled="true">Concept site going live soon</span>')
+    chat = chat_html(c)
+    parts = {"problem": lambda: sec_problem(c), "story": lambda: STORIES[c["slug"]](c, chat),
+             "chat": lambda: sec_chat(c, chat), "ident": lambda: sec_ident(c), "site": lambda: sec_site(c)}
+    body = "\n".join(parts[k]() for k in c["order"])
+    return head(title, desc, path, f"/work/img/{c['slug']}/og.jpg", extra).replace("<body>", f'<body class="cs-{c["slug"]}" style="{body_style}">') + f"""
+<main id="main">
+  <div class="wrap">
+    <div class="grid c-head">
+      <a class="pill back" href="/work/">← All work</a>
+      <p class="meta"><span class="tag">Concept</span><span class="label">{c['name']} · {c['kind']} · {c['town']} · {c['assistant']} on WhatsApp</span></p>
+      <h1>{bi(c['h1'])}</h1>
+      <p class="sub">{c['sub']}</p>
+      <div class="ctas">{live}</div>
     </div>
-  </section>
-
+    {hero(c)}
+  </div>
+{body}
   <div class="wrap">
     <div class="honest"><p>{c['name']} is {c['fictional']}: a concept Hillo designed and built to show what we’d make for a real {c['kind'].lower()}. {'The site works and you can open it; the' if c['url'] else 'The site is built and goes live soon; the'} conversations are examples. Concept sites are hidden from search so they never pass for a real business.</p></div>
     <a class="next" href="/work/{nxt['slug']}/" style="--n-bg:{nxt['bg']}">
       <span class="t"><span class="label">Next concept · {nxt['kind']} · {nxt['town']}</span><span>{bi(nxt['h1'])} →</span></span>
-      <span class="thumb" aria-hidden="true"><img src="/work/img/{nxt['slug']}/d.webp?v={ver(f"/work/img/{nxt['slug']}/d.webp")}" alt="" width="1600" height="1000" loading="lazy"></span>
+      <span class="thumb" aria-hidden="true">{img(nxt['slug'], 'd', 1600, 1000)}</span>
     </a>
   </div>
 </main>
@@ -293,7 +327,7 @@ def case_page(i, c):
 
 
 def work_index():
-    cards = "\n".join(f"<li>{case_card(c, 'h2', eager=i < 2)}</li>" for i, c in enumerate(CASES))
+    cards = "\n".join(f"<li{' class=\"wide\"' if i in (0, 3, 6) else ''}>{case_card(c, 'h2', eager=i < 2)}</li>" for i, c in enumerate(CASES))
     desc = "Seven concept sites for Garden Route businesses, each with Hillo Receptionist booking on WhatsApp. Fictional businesses, real working sites."
     return head("Work · Concept sites for Garden Route businesses · Hillo", desc, "/work/", "/work/img/og.jpg") + f"""
 <main id="main">

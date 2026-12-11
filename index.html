@@ -413,12 +413,21 @@ footer .wrap{padding-block:clamp(72px,8vw,120px) 32px;display:grid;gap:clamp(32p
 .case:hover .phone{transform:translateY(-10px)}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px 5px 9px;line-height:1}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal)}
-.case .stage .tag{position:absolute;left:16px;top:16px}
+.case .stage .tag{position:absolute;left:16px;top:16px;z-index:2}
 .case .meta{display:grid;gap:6px}
 .case h3{font-size:var(--s1);line-height:1.2;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .case h3 .arrow{color:var(--signal-deep);transition:transform .4s;flex-shrink:0}
 .case:hover h3 .arrow{transform:translateX(4px)}
 .case .hook{color:var(--muted);max-width:44ch}
+/* card compositions follow each case's hero */
+.case.k-phones .stage{display:flex;justify-content:center;align-items:flex-start;gap:4%;padding:11% 6% 0}
+.case.k-phones .stage .phone{position:relative;right:auto;top:auto;width:24%;flex:none}
+.case.k-phones .stage .phone:nth-child(3){margin-top:5%}.case.k-phones .stage .phone:nth-child(4){margin-top:10%}
+.case.k-photo .stage .pic{position:absolute;inset:0}
+.case.k-photo .stage .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.case.k-photo:hover .stage .pic img{transform:scale(1.03)}
+.case.k-photo .stage .phone{top:auto;bottom:-14%;right:8%;width:24%}
+.case.k-browser .stage .desk{left:8%;width:84%;top:11%}
 .work .more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:clamp(56px,7vw,104px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
 .also-list{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
 .also-list a{color:var(--muted);text-decoration:none;padding-block:10px}
@@ -476,32 +485,32 @@ footer .wrap{padding-block:clamp(72px,8vw,120px) 32px;display:grid;gap:clamp(32p
       </div>
       <ul class="grid cases">
 <!-- work:cards -->
-<li><a class="case" href="/work/fernlow/" style="--c-bg:#F1EBE0">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/fernlow/d.webp?v=9b88ceee" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/fernlow/m.webp?v=ed94ca44" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
+<li><a class="case k-phones" href="/work/fernlow/" style="--c-bg:#F1EBE0">
+  <div class="stage"><span class="tag">Concept</span><div class="phone"><img src="/work/img/fernlow/m.webp?v=ed94ca44" width="780" height="1688" alt="" loading="lazy" decoding="async"></div><div class="phone"><img src="/work/img/fernlow/p-suites.webp?v=610d5891" width="780" height="1688" alt="" loading="lazy" decoding="async"></div><div class="phone"><img src="/work/img/fernlow/p-book.webp?v=c51bca6e" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
   <div class="meta"><span class="label">Guesthouse · Wilderness</span><h3><span>Fernlow House</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">Dates, suite and deposit in one WhatsApp, with no booking site in between.</p></div>
 </a></li>
-<li><a class="case" href="/work/milkwood/" style="--c-bg:#E7EFF2">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/milkwood/d.webp?v=2ecb0c04" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/milkwood/m.webp?v=4304b109" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
+<li><a class="case k-photo" href="/work/milkwood/" style="--c-bg:#E7EFF2">
+  <div class="stage"><span class="tag">Concept</span><span class="pic"><img src="/work/img/milkwood/night.webp?v=c4b00300" width="1536" height="864" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/milkwood/m.webp?v=4304b109" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
   <div class="meta"><span class="label">Dentist · Mossel Bay</span><h3><span>Milkwood Dental</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">A toothache at 21:40 on a Saturday, booked for 07:30 on Monday.</p></div>
 </a></li>
-<li><a class="case" href="/work/outeniqua/" style="--c-bg:#F6EFC9">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/outeniqua/d.webp?v=5ac605eb" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/outeniqua/m.webp?v=2a30f48e" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
+<li><a class="case k-browser" href="/work/outeniqua/" style="--c-bg:#F6EFC9">
+  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/outeniqua/d.webp?v=5ac605eb" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span></div>
   <div class="meta"><span class="label">Plumber · George</span><h3><span>Outeniqua Plumbing</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">A burst pipe at 11:38: water off, booked for 13:00, Riaan alerted.</p></div>
 </a></li>
-<li><a class="case" href="/work/maren/" style="--c-bg:#E8DFD4">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/maren/d.webp?v=bd06619d" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/maren/m.webp?v=a72f3ead" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
+<li><a class="case k-photo" href="/work/maren/" style="--c-bg:#E8DFD4">
+  <div class="stage"><span class="tag">Concept</span><span class="pic"><img src="/work/img/maren/room.webp?v=0e116c16" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/maren/m.webp?v=a72f3ead" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
   <div class="meta"><span class="label">Skin clinic · George</span><h3><span>Maren Skin Clinic</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">A top-up offered at 14 weeks and booked in one reply.</p></div>
 </a></li>
-<li><a class="case" href="/work/slack-water/" style="--c-bg:#0D2C33">
+<li><a class="case k-duo" href="/work/slack-water/" style="--c-bg:#0D2C33">
   <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/slack-water/d.webp?v=6d249aa2" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/slack-water/m.webp?v=8005203e" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
   <div class="meta"><span class="label">Hair salon · Knysna</span><h3><span>Slack Water</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">Cancelled at 18:10, taken from the waiting list at 18:21.</p></div>
 </a></li>
-<li><a class="case" href="/work/kob-and-coal/" style="--c-bg:#1F3A9E">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/kob-and-coal/d.webp?v=fac95b30" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/kob-and-coal/m.webp?v=866b3c93" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
+<li><a class="case k-phones" href="/work/kob-and-coal/" style="--c-bg:#1F3A9E">
+  <div class="stage"><span class="tag">Concept</span><div class="phone"><img src="/work/img/kob-and-coal/m.webp?v=866b3c93" width="780" height="1688" alt="" loading="lazy" decoding="async"></div><div class="phone"><img src="/work/img/kob-and-coal/p-menu.webp?v=304ed83d" width="780" height="1688" alt="" loading="lazy" decoding="async"></div><div class="phone"><img src="/work/img/kob-and-coal/p-book.webp?v=217ac54d" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
   <div class="meta"><span class="label">Restaurant · Plettenberg Bay</span><h3><span>Kob &amp; Coal</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">A table for six, asked for at 19:24 and booked by 19:26.</p></div>
 </a></li>
-<li><a class="case" href="/work/kiara/" style="--c-bg:#17322A">
-  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/kiara/d.webp?v=b3a131a1" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><div class="phone"><img src="/work/img/kiara/m.webp?v=f045dbc6" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div>
+<li><a class="case k-browser" href="/work/kiara/" style="--c-bg:#17322A">
+  <div class="stage"><span class="tag">Concept</span><span class="desk"><img src="/work/img/kiara/d.webp?v=b3a131a1" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span></div>
   <div class="meta"><span class="label">Physio · George</span><h3><span>Kiara Lombard Physio</span><span class="arrow" aria-hidden="true">→</span></h3><p class="hook">A first assessment booked at 21:15, in three messages.</p></div>
 </a></li>
 <!-- /work:cards -->
