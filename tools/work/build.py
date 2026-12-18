@@ -12,6 +12,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from cases import CASES  # noqa: E402
+from prices import PACKAGES, FOUNDING, NOTES  # noqa: E402
+from urllib.parse import quote  # noqa: E402
 
 SITE = "https://hillo.co.za"
 WA = "https://wa.me/27825249297"
@@ -37,7 +39,9 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            "%3Ccircle cx='24.4' cy='9' r='2.6' fill='%232f7de1'/%3E%3C/svg%3E")
 
 
-def head(title, desc, path, og, extra=""):
+def head(title, desc, path, og, extra="", current="/work/"):
+    def cur(href):
+        return ' aria-current="page"' if href == current else ""
     css = f"/work/work.css?v={ver('/work/work.css')}"
     return f"""<!doctype html>
 <html lang="en">
@@ -68,7 +72,7 @@ def head(title, desc, path, og, extra=""):
 <header class="wrap">
   <div class="top">
     <a class="logo" href="/" aria-label="hillo, home">{WM}</a>
-    <nav class="nav" aria-label="Main"><a href="/work/" aria-current="page">Work</a><a class="hide-s" href="/#services">Services</a><a class="hide-s" href="/receptionist/">Receptionist</a><a class="hide-s" href="/#about">About</a><a class="say" href="{WA}" aria-label="Say hillo on WhatsApp"><span aria-hidden="true">Say</span> {WM}</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/work/"{cur("/work/")}>Work</a><a class="hide-s" href="/#services">Services</a><a class="hide-s" href="/receptionist/">Receptionist</a><a class="hide-s" href="/prices/"{cur("/prices/")}>Prices</a><a class="hide-s" href="/#about">About</a><a class="say" href="{WA}" aria-label="Say hillo on WhatsApp"><span aria-hidden="true">Say</span> {WM}</a></nav>
   </div>
 </header>
 """
@@ -88,7 +92,7 @@ FOOT = f"""
     <div class="grid fcols">
       <p class="lead">A higher view <span class="bi">for</span> local businesses.</p>
       <div><span class="label">Get in touch</span><ul><li><a href="/#contact">Say hillo</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
-      <div><span class="label">See more</span><ul><li><a href="/work/">Work</a></li><li><a href="/#services">Services</a></li><li><a href="/receptionist/">Receptionist</a></li><li><a href="/#about">About</a></li></ul></div>
+      <div><span class="label">See more</span><ul><li><a href="/work/">Work</a></li><li><a href="/#services">Services</a></li><li><a href="/receptionist/">Receptionist</a></li><li><a href="/prices/">Prices</a></li><li><a href="/#about">About</a></li></ul></div>
     </div>
     <div class="fbase"><span>Hillo · Design studio, Garden Route</span><span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> · © 2026 Hillo Studio&nbsp;(Pty)&nbsp;Ltd</span></div>
   </div>
@@ -348,6 +352,50 @@ def work_index():
 """
 
 
+def prices_page():
+    def pkg(p):
+        has = "".join(f"<li>{h}</li>" for h in p["has"])
+        plus = f'<span class="plus">{p["plus"]}</span>' if p.get("plus") else ""
+        pick = '<span class="tag">Best value</span>' if p.get("pick") else ""
+        wa = f'{WA}?text={quote("Hi Hillo, I would like to ask about the " + plain(p["name"]) + " package.")}'
+        return f"""<li class="pk{' pick' if p.get('pick') else ''}" id="{p['id']}">
+  <div class="pk-top">{pick}<h2>{bi(p['name'])}</h2><p>{p['line']}</p></div>
+  <p class="amt"><span class="unit">{p['unit']}</span><b>{p['price']}</b>{plus}</p>
+  <ul class="has">{has}</ul>
+  <a class="btn{'' if p.get('pick') else ' ghost'}" href="{wa}" target="_blank" rel="noopener">Ask about this <span aria-hidden="true">→</span></a>
+</li>"""
+    cards = "\n".join(pkg(p) for p in PACKAGES)
+    notes = "".join(f"<div><dt>{q}</dt><dd>{a}</dd></div>" for q, a in NOTES)
+    f = FOUNDING
+    fwa = f"{WA}?text={quote(f['wa_text'])}"
+    desc = "What a Hillo website and Hillo Receptionist cost: a site designed from scratch, an assistant that books on WhatsApp, or both together."
+    return head("Prices · Websites and Hillo Receptionist · Hillo", desc, "/prices/", "/work/img/og.jpg", current="/prices/") + f"""
+<main id="main">
+  <div class="wrap">
+    <div class="grid w-head">
+      <span class="label sp">Prices</span>
+      <h1>Clear prices, <span class="bi">in</span> rands.</h1>
+      <p>One site, one assistant, or both. You know the number before we start.</p>
+    </div>
+    <ul class="pks">
+{cards}
+    </ul>
+    <section class="founding" aria-labelledby="f-h">
+      <span class="label sp">{f['label']}</span>
+      <h2 id="f-h">{bi(f['title'])}</h2>
+      <p>{f['text']}</p>
+      <a class="btn" href="{fwa}" target="_blank" rel="noopener">{f['cta']} <span aria-hidden="true">→</span></a>
+    </section>
+    <dl class="pnotes grid">{notes}</dl>
+    <p class="see">See what this buys: <a href="/work/">seven concept sites</a> and <a href="/receptionist/">Hillo Receptionist</a>.</p>
+  </div>
+</main>
+{FOOT}
+</body>
+</html>
+"""
+
+
 def main():
     os.makedirs(os.path.join(ROOT, "work"), exist_ok=True)
     with open(os.path.join(ROOT, "work", "index.html"), "w") as f:
@@ -357,6 +405,9 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w") as f:
             f.write(case_page(i, c))
+    os.makedirs(os.path.join(ROOT, "prices"), exist_ok=True)
+    with open(os.path.join(ROOT, "prices", "index.html"), "w") as f:
+        f.write(prices_page())
     # cards for the home page, pasted between markers in index.html
     home = os.path.join(ROOT, "index.html")
     with open(home) as f:
